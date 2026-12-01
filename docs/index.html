@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PLC programlama, HMI tasarımı, SCADA kurulumu ve endüstriyel otomasyon sistemleri için kod örnekleri ve proje şablonları.">
+<meta name="keywords" content="PLC programlama, HMI tasarımı, SCADA, Modbus, Profibus, endüstriyel otomasyon, ladder logic, Siemens S7, Python otomasyon">
+<title>Otomasyon Sistemleri</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0d1117;color:#e6edf3;line-height:1.7}
+header{background:#161b22;border-bottom:1px solid #21262d;padding:32px 0;text-align:center}
+header h1{font-size:2rem;font-weight:700;color:#f0f6fc;margin-bottom:8px}
+header p{color:#8b949e;font-size:1rem;max-width:640px;margin:0 auto}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:0.75rem;margin:4px;font-weight:600}
+.b1{background:#0366d6;color:#fff}.b2{background:#2ea44f;color:#fff}
+.b3{background:#6f42c1;color:#fff}.b4{background:#e36209;color:#fff}
+nav{background:#161b22;border-bottom:1px solid #21262d;padding:0 24px;display:flex;gap:0;overflow-x:auto}
+nav a{color:#8b949e;text-decoration:none;padding:14px 20px;font-size:0.9rem;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover{color:#f0f6fc;border-bottom-color:#f78166}
+.container{max-width:1000px;margin:0 auto;padding:40px 24px}
+.card{background:#161b22;border:1px solid #21262d;border-radius:8px;padding:28px;margin-bottom:24px}
+.card h2{color:#f0f6fc;font-size:1.25rem;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #21262d}
+table{width:100%;border-collapse:collapse;font-size:0.875rem}
+th{background:#21262d;color:#8b949e;padding:10px 12px;text-align:left;font-weight:600}
+td{padding:9px 12px;border-bottom:1px solid #21262d}
+tr:hover td{background:#1c2128}
+pre{background:#21262d;border-radius:6px;padding:16px;overflow-x:auto;font-size:0.82rem;color:#79c0ff;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.mini-card{background:#21262d;border-radius:6px;padding:16px}
+.mini-card h4{color:#79c0ff;margin-bottom:8px;font-size:0.95rem}
+.mini-card p{color:#8b949e;font-size:0.85rem}
+footer{text-align:center;padding:32px;color:#8b949e;font-size:0.85rem;border-top:1px solid #21262d;margin-top:40px}
+footer a{color:#58a6ff;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Otomasyon Sistemleri</h1>
+<p>PLC, HMI, SCADA ve endüstriyel ağ protokolleri için kod örnekleri ve proje şablonları</p>
+<div style="margin-top:16px">
+<span class="badge b1">PLC</span>
+<span class="badge b2">SCADA</span>
+<span class="badge b3">HMI</span>
+<span class="badge b4">Modbus / Profinet</span>
+</div>
+</header>
+
+<nav>
+<a href="#plc">PLC</a>
+<a href="#hmi">HMI</a>
+<a href="#scada">SCADA</a>
+<a href="#protokol">Protokoller</a>
+<a href="#ornekler">Örnekler</a>
+</nav>
+
+<div class="container">
+
+<div class="grid">
+<div class="mini-card">
+<h4>PLC Programlama</h4>
+<p>Ladder Logic, Structured Text, Function Block. Siemens, Allen Bradley, Mitsubishi örnekleri.</p>
+</div>
+<div class="mini-card">
+<h4>HMI Tasarımı</h4>
+<p>Siemens WinCC, Weintek EasyBuilder, Codesys VisualizaFtion ile ekran tasarımı.</p>
+</div>
+<div class="mini-card">
+<h4>SCADA Sistemleri</h4>
+<p>Ignition, Node-RED, Python ile veri toplama ve izleme sistemleri.</p>
+</div>
+<div class="mini-card">
+<h4>Endüstriyel Protokoller</h4>
+<p>Modbus RTU/TCP, Profibus, Profinet, EtherNet/IP, OPC UA.</p>
+</div>
+</div>
+
+<div class="card" id="plc">
+<h2>PLC Platformları</h2>
+<table>
+<tr><th>Platform</th><th>Yazılım</th><th>Dil Desteği</th></tr>
+<tr><td>Siemens S7-1200/1500</td><td>TIA Portal</td><td>LAD, FBD, STL, SCL, GRAPH</td></tr>
+<tr><td>Allen Bradley</td><td>Studio 5000</td><td>LAD, FBD, ST, SFC</td></tr>
+<tr><td>Mitsubishi FX</td><td>GX Works3</td><td>LAD, FBD, ST, IL</td></tr>
+<tr><td>Codesys</td><td>Codesys V3</td><td>Tüm IEC 61131-3</td></tr>
+<tr><td>OpenPLC</td><td>OpenPLC Runtime</td><td>LAD, ST (ücretsiz)</td></tr>
+</table>
+<pre>
+(* Structured Text — PID Kontrolü *)
+fError    := fSetpoint - fActual;
+fIntegral := fIntegral + fError * tCycle;
+fOutput   := Kp * fError + Ki * fIntegral;
+</pre>
+</div>
+
+<div class="card" id="protokol">
+<h2>Endüstriyel Protokoller</h2>
+<table>
+<tr><th>Protokol</th><th>Hız</th><th>Mesafe</th><th>Kullanım</th></tr>
+<tr><td>Modbus RTU</td><td>115.2 kbps</td><td>1200 m</td><td>PLC-VFD, sensörler</td></tr>
+<tr><td>Modbus TCP</td><td>100 Mbps</td><td>Ethernet</td><td>Fabrika ağı</td></tr>
+<tr><td>Profibus DP</td><td>12 Mbps</td><td>100 m</td><td>Siemens</td></tr>
+<tr><td>Profinet</td><td>100 Mbps</td><td>Ethernet</td><td>Siemens modern</td></tr>
+<tr><td>EtherNet/IP</td><td>100 Mbps</td><td>Ethernet</td><td>Allen Bradley</td></tr>
+<tr><td>OPC UA</td><td>Ethernet</td><td>—</td><td>IoT, MES, SCADA</td></tr>
+</table>
+<pre>
+# Python Modbus TCP örneği
+from pymodbus.client import ModbusTcpClient
+client = ModbusTcpClient('192.168.1.10')
+client.connect()
+result = client.read_holding_registers(0, 10, slave=1)
+print(result.registers)
+</pre>
+</div>
+
+<div class="card" id="ornekler">
+<h2>Proje Şablonları</h2>
+<table>
+<tr><th>Proje</th><th>PLC</th><th>Protokol</th><th>Durum</th></tr>
+<tr><td>Konveyör kontrolü</td><td>Siemens S7-1200</td><td>Profinet</td><td>Hazır</td></tr>
+<tr><td>Su arıtma SCADA</td><td>Codesys</td><td>Modbus TCP</td><td>Hazır</td></tr>
+<tr><td>Robot kol PID</td><td>Arduino/PLC</td><td>Seri</td><td>Hazır</td></tr>
+<tr><td>Enerji izleme</td><td>Raspberry Pi</td><td>OPC UA</td><td>Geliştiriliyor</td></tr>
+</table>
+</div>
+
+</div>
+
+<footer>
+<p>Otomasyon Sistemleri &mdash; Açık kaynak endüstriyel otomasyon kaynakları</p>
+<p style="margin-top:8px">
+<a href="https://github.com/makine-surucu-otomasyon/otomasyon-sistemleri">GitHub</a> &nbsp;|&nbsp;
+<a href="https://github.com/makine-surucu-otomasyon/otomasyon-sistemleri/issues">Soru Sor</a> &nbsp;|&nbsp;
+<a href="https://github.com/makine-surucu-otomasyon/makine-surucu-rehberi">Sürücü Rehberi</a>
+</p>
+</footer>
+
+</body>
+</html>
